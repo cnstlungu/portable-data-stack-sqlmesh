@@ -11,4 +11,6 @@ shared/db/*.duckdb
 shared/parquet/
 logs/
 .env
+sqlmesh-dbt/postcard_company/
+sqlmesh-dbt/.cache/
 
