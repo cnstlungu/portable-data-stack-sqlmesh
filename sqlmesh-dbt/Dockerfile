@@ -12,9 +12,10 @@ WORKDIR /datamart/postcard_company
 # at DATAMART_REF. docker-compose.yml supplies it as the postcard_company build
 # context, so there is no clone here.
 COPY --from=postcard_company . .
+RUN rm -f Dockerfile .dockerignore
 
 COPY sqlmesh-dbt/config.py .
 
 RUN dbt deps
 
-CMD bash -c "sqlmesh plan --create-from prod --auto-apply & tail -f /dev/null"
+CMD ["sqlmesh", "plan", "--auto-apply", "--no-prompts"]

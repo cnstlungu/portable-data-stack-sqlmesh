@@ -26,7 +26,6 @@ services:
     depends_on:
       generator:
           condition: service_completed_successfully
-    restart: always
   # Superset runs as uid 1000 and opens the DuckDB warehouse read-write, but the
   # bind-mounted file belongs to whoever created it on the host. Relax the mode
   # here so the stack works regardless of the host user's uid.
@@ -52,6 +51,6 @@ services:
         - ./shared/db:/app/superset_home/db
     depends_on:
       sqlmesh-dbt:
-        condition: service_started
+        condition: service_completed_successfully
       init-db-permissions:
         condition: service_completed_successfully
