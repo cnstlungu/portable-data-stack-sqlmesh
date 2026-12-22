@@ -66,7 +66,7 @@ jobs:
       # to trigger - just wait for the warehouse and check what it holds. This
       # job used to go green on "the containers came up".
       - name: Check the warehouse
-        run: docker compose exec -T sqlmesh-dbt python - < .github/scripts/check_warehouse.py
+        run: docker compose run --rm --no-deps -T sqlmesh-dbt python - < .github/scripts/check_warehouse.py
 
       # Superset reads the warehouse with its own duckdb, pinned in
       # postcard-company-datamart's superset/requirements.txt rather than in
