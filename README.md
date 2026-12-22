@@ -38,24 +38,22 @@ Generation of example data and the underlying dbt-core model is available in the
    openssl rand -base64 42
    ```
 
-2. Rename `shared/db/datamart.duckdb.example` to `shared/db/datamart.duckdb` or init an empty database file there with that name.
-
-3. With **Docker engine** installed, change directory to the root folder of the project (also the one that contains docker-compose.yml) and run
+2. With **Docker engine** installed, change directory to the root folder of the project (also the one that contains `docker-compose.yml`) and run
 
     `docker compose up --build`
 
-4. Once the Docker suite has finished starting, you will see the output of the SQLMesh plan & apply commands, which run the dbt core models against DuckDB.
+3. Once the Docker suite has finished starting, you will see the output of the SQLMesh plan & apply commands, which run the dbt core models against DuckDB and create `shared/db/datamart.duckdb` automatically.
 
 ![SQLMesh plan & apply](resources/sqlmesh_plan_apply.png "SQLMesh plan & apply")
 
-5. To explore the data and build dashboards you can open the [Superset interface](http://localhost:8088)
+4. To explore the data and build dashboards you can open the [Superset interface](http://localhost:8088)
 
 
 ### Demo Credentials
 
 Demo credentials are set in the .env file mentioned above.
 
-### Ports exposed locally
+### Ports exposed locally (bound to `127.0.0.1`)
 * Superset: 8088
 
 Generated parquet files are saved in the **shared/parquet** folder.

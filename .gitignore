@@ -7,11 +7,10 @@ target/
 package-lock.yml
 *.parquet
 *.duckdb
+*.duckdb.wal
+*.wal
 dbt_packages/
 __pycache__/
-*.duckdb
-*.parquet
-*.wal
 .cache
 dbt_utils/
 .DS_Store

@@ -13,3 +13,4 @@ logs/
 .env
 sqlmesh-dbt/postcard_company/
 sqlmesh-dbt/.cache/
+
