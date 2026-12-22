@@ -2,7 +2,7 @@
 
 Meant to be piped into a container that has duckdb and the shared volume:
 
-    docker compose exec -T <service> python - < .github/scripts/check_warehouse.py
+    docker compose run --rm --no-deps -T sqlmesh-dbt python - < .github/scripts/check_warehouse.py
 
 fact_sales holds one row per source transaction, so the expected count is the
 three sales feeds added up. Reading that off the parquet files rather than
