@@ -1,10 +1,11 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
 
-RUN pip install uv
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /usr/local/bin/uv
 
 COPY sqlmesh-dbt/requirements.txt /tmp/requirements.txt
 
-RUN uv pip install --system -r /tmp/requirements.txt
+RUN uv pip install --no-cache --system -r /tmp/requirements.txt \
+    && rm -f /tmp/requirements.txt
 
 WORKDIR /datamart/postcard_company
 
@@ -15,7 +16,9 @@ COPY --from=postcard_company . .
 RUN rm -f Dockerfile .dockerignore
 
 COPY sqlmesh-dbt/config.py .
+COPY sqlmesh-dbt/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 RUN dbt deps
 
-CMD ["sqlmesh", "plan", "--auto-apply", "--no-prompts"]
+ENTRYPOINT ["/entrypoint.sh"]
